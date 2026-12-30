@@ -1,78 +1,81 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Химия 9: таблица, формулы, задачи</title><style>
-*{box-sizing:border-box}
-:root{--bg:#0a0e1a;--card:#141b2d;--blue:#3b82f6;--violet:#8b5cf6;--text:#e2e8f0;--muted:#8b96ab;--border:#232d45}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-header{padding:34px 20px 20px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(139,92,246,.08),transparent)}
-h1{margin:0 0 6px;font-size:28px;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
-.sub{color:var(--muted);font-size:14px}
-main{max-width:1000px;margin:0 auto;padding:18px}
-button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:8px 14px;transition:all .2s ease}
-button:hover{border-color:var(--violet);color:#fff;box-shadow:0 0 14px rgba(139,92,246,.35);transform:translateY(-1px)}
-button.on{background:linear-gradient(90deg,var(--blue),var(--violet));color:#fff;border-color:transparent}
-input{font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:#0d1322;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
-h2{font-size:21px;margin:24px 0 10px;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.pt{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
-.el{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px 4px;text-align:center;cursor:pointer;min-height:56px;transition:all .2s ease}
-.el:hover{border-color:var(--violet);transform:translateY(-2px);box-shadow:0 4px 14px rgba(139,92,246,.25)}
-.el.on{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(59,130,246,.35)}
-.el .s{font-size:12px;color:var(--muted)}.el.on .s{color:rgba(255,255,255,.75)}.el .z{font-size:20px;font-weight:700}.el .n{font-size:11px}
-.fcard,.qcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px;transition:all .25s ease}
-.fcard:hover,.qcard:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(59,130,246,.15);transform:translateY(-2px)}
-.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;margin:4px 0;color:var(--blue)}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Химия 9 — тренажёр</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
+header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+main{max-width:940px;margin:0 auto;padding:18px}
+h2{font-size:20px;margin:24px 0 10px;color:#17697F}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border:1px solid #E4E0D6;background:#fff;border-radius:10px;padding:7px 12px}
+button:hover{border-color:#B8471C;color:#B8471C}button.on{background:#17262D;color:#fff;border-color:#17262D}
+.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#17697F;margin:4px 0}
+.n{font-size:13px;color:#5b6b73}
+.q{font-size:15px;margin-bottom:8px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.fb{font-size:14px;margin-top:8px;display:none;background:#0d1322;border:1px solid var(--border);border-radius:12px;padding:8px 10px}.fb.show{display:block}
-.ok{color:#34d399;font-weight:600}.bad{color:#f87171;font-weight:600}
-.score{font-size:14px;color:var(--muted);margin:6px 0 12px}.score b{color:var(--blue)}
-</style></head>
-<body><header><h1>Химия 9: таблица, формулы, задачи</h1><div class="sub">Интерактивная периодическая таблица (выбранные элементы), формулы и 10 задач на расчёты.</div></header>
-<main>
-<h2>Периодическая таблица (фрагмент)</h2><div class="pt" id="pt"></div>
-<div id="elinfo" style="margin-top:10px;font-size:15px;color:var(--muted)">Выбери элемент — покажу символ, номер, массу и валентность.</div>
-<h2>Формулы</h2><div id="forms"></div>
-<h2>Тренажёр</h2><div class="score">Решено: <b id="done">0</b> из 10</div><div id="tasks"></div>
-</main>
+input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
+.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
+.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}
+.bar{height:8px;background:#E4E0D6;border-radius:4px;margin:8px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:#2E7D5B;width:0%;transition:width .3s}</style></head>
+<body><header><h1>Химия, 9 класс</h1><div class="sub">Металлы, кислоты, соли, расчёты по уравнениям — 18 задач.</div></header>
+<main><div class="tabs" id="tabs"></div><div id="content"></div></main>
 <script>
-var MAT={"H2":{"n":"Водород","z":1,"m":"1"},"He":{"n":"Гелий","z":2,"m":"4"},"Li":{"n":"Литий","z":3,"m":"7"},"Be":{"n":"Бериллий","z":4,"m":"9"},"B":{"n":"Бор","z":5,"m":"11"},"C":{"n":"Углерод","z":6,"m":"12"},"N":{"n":"Азот","z":7,"m":"14"},"O":{"n":"Кислород","z":8,"m":"16"},"F":{"n":"Фтор","z":9,"m":"19"},"Ne":{"n":"Неон","z":10,"m":"20"},"Na":{"n":"Натрий","z":11,"m":"23"},"Mg":{"n":"Магний","z":12,"m":"24"},"Al":{"n":"Алюминий","z":13,"m":"27"},"Si":{"n":"Кремний","z":14,"m":"28"},"P":{"n":"Фосфор","z":15,"m":"31"},"S":{"n":"Сера","z":16,"m":"32"},"Cl":{"n":"Хлор","z":17,"m":"35.5"},"K":{"n":"Калий","z":19,"m":"39"},"Ca":{"n":"Кальций","z":20,"m":"40"},"Fe":{"n":"Железо","z":26,"m":"56"},"Cu":{"n":"Медь","z":29,"m":"64"}};
-var VAL={"H2":1,"O":2,"N":3,"Na":1,"Cl":1,"K":1,"Mg":2,"Ca":2,"Al":3,"Fe":3,"Cu":2,"S":2,"C":4,"P":5,"F":1,"Li":1,"Be":2,"B":3,"Ne":0,"Si":4};
-var pe=document.getElementById('pt');
-Object.keys(MAT).forEach(function(sym){
- var e=MAT[sym];var d=document.createElement('div');d.className='el';
- d.innerHTML='<div class="s">'+e.z+'</div><div class="z">'+sym+'</div><div class="n">'+e.n+'</div>';
- d.onclick=function(){document.querySelectorAll('.el').forEach(function(x){x.classList.remove('on');});d.classList.add('on');
-  document.getElementById('elinfo').innerHTML='<b>'+e.n+'</b> ('+sym+') · порядковый номер Z = <b>'+e.z+'</b> · молярная масса ≈ <b>'+e.m+' г/моль</b>'+(VAL[sym]!==undefined?' · валентность: <b>'+VAL[sym]+'</b>':'');};
- pe.appendChild(d);
-});
-var FORM=[
- ['Количество вещества','n = m/M = N/Nₐ','M — молярная масса, Nₐ = 6,02·10²³'],
- ['Молярный объём газов','V = n·Vm, Vm = 22,4 л/моль (н.у.)'],
- ['Массовая доля','ω = m(вещества)/m(раствора)·100%'],
- ['Расчёт по уравнению','отношение молей = коэффициентам в уравнении']
-];
-var fe=document.getElementById('forms');
-FORM.forEach(function(f){var d=document.createElement('div');d.className='fcard';d.innerHTML='<b>'+f[0]+'</b><div class="f">'+f[1]+'</div><div style="color:var(--muted);font-size:13px">'+f[2]+'</div>';fe.appendChild(d);});
-var T=[
- {q:'Сколько молей в 36 г воды H₂O? (M = 18 г/моль)',a:2,u:'моль',sol:'n = m/M = 36/18 = 2 моль.'},
- {q:'Какой объём займёт 2 моль кислорода при н.у.?',a:44.8,u:'л',sol:'V = n·Vm = 2·22,4 = 44,8 л.'},
- {q:'Найдите молярную массу CO₂ (C=12, O=16).',a:44,u:'г/моль',sol:'M = 12 + 2·16 = 44 г/моль.'},
- {q:'Сколько молекул в 0,5 моль аммиака NH₃?',a:3.01e23,u:'шт',sol:'N = n·Nₐ = 0,5·6,02·10²³ = 3,01·10²³.'},
- {q:'Массовая доля соли в растворе: 10 г соли на 90 г воды.',a:10,u:'%',sol:'ω = 10/(10+90)·100% = 10%.'},
- {q:'Реакция: 2H₂ + O₂ → 2H₂O. Сколько моль воды из 4 моль H₂?',a:4,u:'моль',sol:'По уравнению 2 моль H₂ → 2 моль H₂O, значит 4 моль H₂ → 4 моль H₂O.'},
- {q:'Найдите число атомов в 1 моль меди (одна частица).',a:6.02e23,u:'шт',sol:'N = 1·6,02·10²³ = 6,02·10²³.'},
- {q:'Молярная масса NaCl (Na=23, Cl=35.5)?',a:58.5,u:'г/моль',sol:'M = 23 + 35,5 = 58,5 г/моль.'},
- {q:'Объём 3 моль azota при н.у.?',a:67.2,u:'л',sol:'V = 3·22,4 = 67,2 л.'},
- {q:'Сколько граммов в 2 моль серной кислоты H₂SO₄ (M=98)?',a:196,u:'г',sol:'m = n·M = 2·98 = 196 г.'}
-];
-var done=0;var te=document.getElementById('tasks');
-T.forEach(function(t,i){
- var d=document.createElement('div');d.className='qcard';
- d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="9"><span class="unit" style="color:var(--muted);font-size:14px">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
- var inp=d.querySelector('input'),fb=d.querySelector('.fb'),btns=d.querySelectorAll('button');
- btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.innerHTML='Введи число.';fb.classList.add('show');return;}
-  if(Math.abs(v-t.a)<=Math.abs(t.a)*0.01){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;document.getElementById('done').textContent=done;}
-  else{fb.innerHTML='<span class="bad">Неверно.</span> Правильный ответ: '+t.a+' '+t.u+'. '+t.sol;}
-  fb.classList.add('show');};
- btns[1].onclick=function(){fb.innerHTML='<b>Решение.</b> '+t.sol;fb.classList.add('show');};
- te.appendChild(d);
-});
-</script></body></html>
+var tabs=document.getElementById('tabs'),content=document.getElementById('content');
+var tabsData=['Теория','Задачи'];var cur=0;
+function renderTabs(){tabs.innerHTML='';tabsData.forEach(function(n,i){var b=document.createElement('button');b.textContent=n;b.className=(i===cur?'on':'');b.onclick=function(){cur=i;render();};tabs.appendChild(b);});}
+function render(){renderTabs();var c=content;c.innerHTML='';
+ if(cur===0){var d=document.createElement('div');d.innerHTML='<h2>Главные темы</h2>';
+  d.innerHTML+='<div class="card"><b>Металлы и неметаллы</b><div class="n">Металлы отдают электроны (окисляются), неметаллы принимают (восстанавливаются). Ряд активности: Li K Ca Na Mg Al Zn Fe... H ... Cu Ag Au.</div></div>';
+  d.innerHTML+='<div class="card"><b>Кислоты</b><div class="f">HCl, H2SO4, HNO3, H3PO4</div><div class="n">Кислота + металл → соль + водород (кроме HNO3, H2SO4 концентрированных).</div></div>';
+  d.innerHTML+='<div class="card"><b>Основания</b><div class="f">NaOH, Ca(OH)2, Cu(OH)2</div><div class="n">Растворимые основания — щёлочи. Не soluble — осадки.</div></div>';
+  d.innerHTML+='<div class="card"><b>Соли</b><div class="n">Соль + кислота или соль + соль. Обмен между солями идёт, если образуется осадок, газ или вода.</div></div>';
+  d.innerHTML+='<div class="card"><b>Закон постоянства состава</b><div class="n">В любом веществе отношение масс элементов постоянно: вода — всегда 1:8 по массе.</div></div>';
+  d.innerHTML+='<div class="card"><b>Расчёты по уравнению</b><div class="n">Составь уравнение, найди моли, пересчитай через коэффициенты.</div></div>';
+  c.appendChild(d);}
+ else{var d=document.createElement('div');d.innerHTML='<h2>18 задач</h2>';
+  d.innerHTML+='<div class="bar"><i id="pbar"></i></div><div class="score">Решено: <b id="done">0</b> из 18</div>';
+  var T=[
+   {q:'Сколько молекул в 1 моле вещества?',a:6.02E23,u:'',sol:'Число Авогадро ≈ 6,02·10²³.'},
+   {q:'Молярная масса H2O?',a:18,u:'г/моль',sol:'2·1 + 16 = 18 г/моль.'},
+   {q:'Молярная масса CO2?',a:44,u:'г/моль',sol:'12 + 2·16 = 44 г/моль.'},
+   {q:'Сколько молей в 36 г воды?',a:2,u:'моль',sol:'36/18 = 2 моль.'},
+   {q:'Сколько молей в 88 г CO2?',a:2,u:'моль',sol:'88/44 = 2 моль.'},
+   {q:'Объём 1 моль газа при н.у.?',a:22.4,u:'л',sol:'22,4 л.'},
+   {q:'Объём 2 моль O2 при н.у.?',a:44.8,u:'л',sol:'2·22,4 = 44,8 л.'},
+   {q:'Металл вытесняет водород из кислоты, если...',opts:['стоит до H в ряду активности','стоит после H','любой'],ans:0,why:'До водорода в ряду активности: Zn, Fe, Mg...'},
+   {q:'Fe + CuSO4 → FeSO4 + ...',opts:['Cu','H2','O2'],ans:0,why:'Железо вытесняет медь: Fe + CuSO4 → FeSO4 + Cu.'},
+   {q:'Кислота + щёлочь → ...',opts:['соль + вода','соль + водород','газ'],ans:0,why:'Реакция нейтрализации: HCl + NaOH → NaCl + H2O.'},
+   {q:'Моль вещества — это количество...',opts:['6,02·10²³ частиц','1 кг','1 л'],ans:0,why:'Определение моля.'},
+   {q:'Какая соль образуется при NaOH + HCl?',opts:['NaCl','Na2SO4','CaCl2'],ans:0,why:'Хлорид натрия.'},
+   {q:'Индекс в формуле H2SO4 у серы равен...',opts:['1','2','4'],ans:0,why:'S без индекса = 1.'},
+   {q:'Сколько атомов кислорода в Ca3(PO4)2?',opts:['8','2','4'],ans:0,why:'4·2 = 8 атомов O.'},
+   {q:'Масса 0,5 моль воды?',a:9,u:'г',sol:'0,5·18 = 9 г.'},
+   {q:'Масса 3 моль CO2?',a:132,u:'г',sol:'3·44 = 132 г.'},
+   {q:'Какое вещество НЕ электролит?',opts:['Сахар','Соль','Кислота'],ans:0,why:'Сахар не распадается на ионы.'},
+   {q:'Реакция горения — это реакция с...',opts:['кислородом','азотом','водородом'],ans:0,why:'Горение = окисление кислородом.'}
+  ];
+  var done=0;
+  T.forEach(function(t,i){var x=document.createElement('div');x.className='card';
+   var isChoice=Array.isArray(t.opts);
+   var html='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div>';
+   if(isChoice){html+='<div class="opts"></div>';}
+   else{html+='<div class="row"><input placeholder="ответ" size="9"><span style="color:#5b6b73;font-size:14px">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div>';}
+   html+='<div class="fb"></div>';
+   x.innerHTML=html;
+   var fb=x.querySelector('.fb');
+   if(isChoice){
+    var opts=x.querySelector('.opts');
+    t.opts.forEach(function(o,j){var b=document.createElement('button');b.textContent=o;b.onclick=function(){var ok=j===t.ans;if(ok)done++;
+     fb.innerHTML=(ok?'<span class="ok">Верно!</span> ':'<span class="bad">Неверно.</span> ')+t.why;fb.classList.add('show');
+     document.getElementById('done').textContent=done;document.getElementById('pbar').style.width=(done/18*100)+'%';};opts.appendChild(b);});
+   }else{
+    var inp=x.querySelector('input'),btns=x.querySelectorAll('button');
+    btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.textContent='Введи число.';fb.classList.add('show');return;}
+     if(Math.abs(v-t.a)<Math.max(0.05,Math.abs(t.a)*0.02)){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;document.getElementById('done').textContent=done;document.getElementById('pbar').style.width=(done/18*100)+'%';}
+     else{fb.innerHTML='<span class="bad">Неверно.</span> Правильный ответ: '+t.a+(t.u?' '+t.u:'')+'. '+t.sol;}
+     fb.classList.add('show');};
+    btns[1].onclick=function(){fb.innerHTML='<b>Решение.</b> '+t.sol;fb.classList.add('show');};
+   }
+   d.appendChild(x);});
+  c.appendChild(d);}
+}
+render();
+<\/script></body></html>
